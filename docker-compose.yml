@@ -9,7 +9,7 @@ services:
   #       - "443:443"
 
   store-service-stub:
-    image: bbyars/mountebank:2.9.1
+    image: bbyars/mountebank:2.10.0
     volumes:
       - ./mountebank/:/imposters/
     ports:
