@@ -98,7 +98,7 @@ docker compose down
 
 ## Deploy (e.g. DigitalOcean droplet)
 
-1. Point your domain's DNS `A` record at the server's IP.
+1. Pick an address: `<ip-with-dashes>.sslip.io` (no DNS needed) or your own domain with its DNS `A` record pointing at the server.
 2. On the server, install Docker and open the firewall:
 
    ```sh
@@ -110,7 +110,7 @@ docker compose down
 
    ```sh
    git clone https://github.com/boyone/store-service-stub.git && cd store-service-stub
-   cp .env.example .env     # edit DOMAIN=your.domain
+   cp .env.example .env     # set DOMAIN (sslip.io or your own domain)
    docker compose up -d
    docker compose logs -f api-gateway   # wait for "certificate obtained successfully"
    ```
