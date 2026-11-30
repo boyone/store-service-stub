@@ -1,4 +1,4 @@
-localhost
+{$DOMAIN:localhost}
 
 file_server
 

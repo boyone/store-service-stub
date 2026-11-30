@@ -88,3 +88,33 @@ curl -i -X POST localhost:8000/api/v1/confirmPayment --header 'Accept: applicati
         "total_price": 14.95
 }'
 ```
+
+## Run with Docker
+
+```sh
+docker compose up -d     # Caddy on https://localhost, stub on 127.0.0.1:8000
+docker compose down
+```
+
+## Deploy (e.g. DigitalOcean droplet)
+
+1. Point your domain's DNS `A` record at the server's IP.
+2. On the server, install Docker and open the firewall:
+
+   ```sh
+   curl -fsSL https://get.docker.com | sh
+   ufw allow OpenSSH && ufw allow 80,443/tcp && ufw allow 443/udp && ufw enable
+   ```
+
+3. Clone, set the domain, and start:
+
+   ```sh
+   git clone https://github.com/boyone/store-service-stub.git && cd store-service-stub
+   cp .env.example .env     # edit DOMAIN=your.domain
+   docker compose up -d
+   docker compose logs -f api-gateway   # wait for "certificate obtained successfully"
+   ```
+
+4. Update later with `git pull && docker compose up -d`.
+
+The stub's port `8000` is bound to `127.0.0.1` only, so it's not reachable from the internet; all public traffic goes through Caddy. TLS certificates persist in the `caddy_data` volume.

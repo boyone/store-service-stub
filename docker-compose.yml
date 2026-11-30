@@ -1,19 +1,32 @@
 services:
   api-gateway:
     image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    environment:
+      # Set DOMAIN in .env on the server (e.g. DOMAIN=store.example.com)
+      # to get a real Let's Encrypt certificate. Defaults to localhost.
+      - DOMAIN=${DOMAIN:-localhost}
     volumes:
-        - ./caddy:/etc/caddy
-        - ./html:/srv
+      - ./caddy:/etc/caddy
+      - ./html:/srv
+      - caddy_data:/data
+      - caddy_config:/config
     ports:
-        - "80:80"
-        - "443:443"
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    depends_on:
+      - store-service-stub
 
   store-service-stub:
     image: bbyars/mountebank:2.10.0
+    restart: unless-stopped
     volumes:
       - ./mountebank/:/imposters/
     ports:
-      - "8000:8000"
+      # Loopback only: reachable from the host for local testing,
+      # never from the internet. Public traffic goes through Caddy.
+      - "127.0.0.1:8000:8000"
     working_dir: /imposters
     command:
       [
@@ -22,3 +35,7 @@ services:
         'store-service.json',
         '--allowInjection'
       ]
+
+volumes:
+  caddy_data:
+  caddy_config:
