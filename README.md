@@ -49,7 +49,7 @@ curl -i -X GET localhost:8000/api/v1/product/1  --header 'Accept: application/js
 - Product Detail #2
 
 ```sh
-curl -i -x GET localhost:8000/api/v1/product/2  --header 'Accept: application/json'
+curl -i -X GET localhost:8000/api/v1/product/2  --header 'Accept: application/json'
 ```
 
 - Order Product
