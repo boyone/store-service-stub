@@ -1,12 +1,12 @@
 services:
-  # api-gateway:
-  #   image: caddy:2.2.1-alpine
-  #   volumes:
-  #       - ./caddy:/etc/caddy
-  #       - ./html:/srv
-  #   ports:
-  #       - "80:80"
-  #       - "443:443"
+  api-gateway:
+    image: caddy:2.11.9-alpine
+    volumes:
+        - ./caddy:/etc/caddy
+        - ./html:/srv
+    ports:
+        - "80:80"
+        - "443:443"
 
   store-service-stub:
     image: bbyars/mountebank:2.10.0
