@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Service Stub</title>
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--code-bg:#f6f8fa;--link:#0969da}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#3d444d;--code-bg:#151b23;--link:#4493f8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Noto Sans",Helvetica,Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 64px}
+a{color:var(--link)}
+h1,h2{border-bottom:1px solid var(--border);padding-bottom:.3em}
+code{background:var(--code-bg);padding:.2em .4em;border-radius:6px;font:85% ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code-bg);padding:16px;border-radius:6px;overflow:auto}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow:auto}
+th,td{border:1px solid var(--border);padding:6px 13px}
+hr{border:0;border-top:1px solid var(--border)}
+nav{font-size:14px;margin-bottom:16px}</style>
+</head>
+<body>
+<main>
+<h1 id="store-service-stub">Store Service Stub</h1>
+<h2 id="api-specs">API Specs</h2>
+<ul>
+<li><a href="API-Spec-V1.html">API Spec V1</a></li>
+<li><a href="API-Spec-V1-XML.html">API Spec V1 (XML)</a></li>
+<li><a href="API-Spec-V2.html">API Spec V2</a></li>
+</ul>
+<h2 id="prerequisite">Prerequisite</h2>
+<ul>
+<li><p>Node.js</p>
+<p><a href="https://nodejs.org/en/download/">Download</a> and Install</p>
+</li>
+<li><p>Mountebank</p>
+</li>
+</ul>
+<pre><code class="language-sh">npm install -g mountebank
+</code></pre>
+<h2 id="commands">Commands</h2>
+<ul>
+<li>Start Stub</li>
+</ul>
+<pre><code class="language-sh">mb start --configfile store-service.json --allowInjection &amp;
+</code></pre>
+<ul>
+<li>Stop Stub</li>
+</ul>
+<pre><code class="language-sh">mb stop
+</code></pre>
+<ul>
+<li>Restart Stub</li>
+</ul>
+<pre><code class="language-sh">mb restart --configfile store-service.json --allowInjection &amp;
+</code></pre>
+<h2 id="test-stub">Test Stub</h2>
+<ul>
+<li>Product List</li>
+</ul>
+<pre><code class="language-sh">curl -i -X GET localhost:8000/api/v1/product --header &#39;Accept: application/json&#39;
+</code></pre>
+<ul>
+<li>Product Detail #1</li>
+</ul>
+<pre><code class="language-sh">curl -i -X GET localhost:8000/api/v1/product/1  --header &#39;Accept: application/json&#39;
+</code></pre>
+<ul>
+<li>Product Detail #2</li>
+</ul>
+<pre><code class="language-sh">curl -i -X GET localhost:8000/api/v1/product/2  --header &#39;Accept: application/json&#39;
+</code></pre>
+<ul>
+<li>Order Product</li>
+</ul>
+<pre><code class="language-sh">curl -i -X POST localhost:8000/api/v1/order --header &#39;Accept: application/json&#39; --header &#39;Content-Type: application/json&#39; -d &#39;{
+        &quot;cart&quot;:[
+                {
+                        &quot;product_id&quot;: 2,
+                        &quot;quantity&quot;: 1
+                }
+        ],
+        &quot;shipping_method&quot;: &quot;Kerry&quot;,
+        &quot;shipping_address&quot;: &quot;405/37 ถ.มหิดล&quot;,
+        &quot;shipping_sub_district&quot;: &quot;ท่าศาลา&quot;,
+        &quot;shipping_district&quot;: &quot;เมือง&quot;,
+        &quot;shipping_province&quot;: &quot;เชียงใหม่&quot;,
+        &quot;shipping_zip_code&quot;: &quot;50000&quot;,
+        &quot;recipient_name&quot;: &quot;ณัฐญา ชุติบุตร&quot;,
+        &quot;recipient_phone_number&quot;: &quot;0970809292&quot;
+}&#39;
+</code></pre>
+<ul>
+<li>Confirm Payment</li>
+</ul>
+<pre><code class="language-sh">curl -i -X POST localhost:8000/api/v1/confirmPayment --header &#39;Accept: application/json&#39; --header &#39;Content-Type: application/json&#39; -d &#39;{
+        &quot;order_id&quot;: 8004359104,
+        &quot;payment_type&quot;: &quot;credit&quot;,
+        &quot;type&quot;: &quot;visa&quot;,
+        &quot;card_number&quot;: &quot;4719700591590995&quot;,
+        &quot;cvv&quot;: &quot;752&quot;,
+        &quot;expired_month&quot;: 7,
+        &quot;expired_year&quot;: 20,
+        &quot;card_name&quot;: &quot;Karnwat Wongudom&quot;,
+        &quot;total_price&quot;: 14.95
+}&#39;
+</code></pre>
+<h2 id="run-with-docker">Run with Docker</h2>
+<pre><code class="language-sh">docker compose up -d     # Caddy on https://localhost, stub on 127.0.0.1:8000
+docker compose down
+</code></pre>
+<h2 id="deploy-eg-digitalocean-droplet">Deploy (e.g. DigitalOcean droplet)</h2>
+<ol>
+<li><p>Pick an address: <code>&lt;ip-with-dashes&gt;.sslip.io</code> (no DNS needed) or your own domain with its DNS <code>A</code> record pointing at the server.</p>
+</li>
+<li><p>On the server, install Docker and open the firewall:</p>
+<pre><code class="language-sh">curl -fsSL https://get.docker.com | sh
+ufw allow OpenSSH &amp;&amp; ufw allow 80,443/tcp &amp;&amp; ufw allow 443/udp &amp;&amp; ufw enable
+</code></pre>
+</li>
+<li><p>Clone, set the domain, and start:</p>
+<pre><code class="language-sh">git clone https://github.com/boyone/store-service-stub.git &amp;&amp; cd store-service-stub
+cp .env.example .env     # set DOMAIN (sslip.io or your own domain)
+docker compose up -d
+docker compose logs -f api-gateway   # wait for &quot;certificate obtained successfully&quot;
+</code></pre>
+</li>
+<li><p>Update later with <code>git pull &amp;&amp; docker compose up -d</code>.</p>
+</li>
+</ol>
+<p>The stub&#39;s port <code>8000</code> is bound to <code>127.0.0.1</code> only, so it&#39;s not reachable from the internet; all public traffic goes through Caddy. TLS certificates persist in the <code>caddy_data</code> volume.</p>
+
+</main>
+</body>
+</html>

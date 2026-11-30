@@ -9,6 +9,7 @@ services:
     volumes:
       - ./caddy:/etc/caddy
       - ./html:/srv
+      - ./docs:/docs:ro
       - caddy_data:/data
       - caddy_config:/config
     ports:

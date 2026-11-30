@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Spec V.1</title>
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--code-bg:#f6f8fa;--link:#0969da}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#3d444d;--code-bg:#151b23;--link:#4493f8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Noto Sans",Helvetica,Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 64px}
+a{color:var(--link)}
+h1,h2{border-bottom:1px solid var(--border);padding-bottom:.3em}
+code{background:var(--code-bg);padding:.2em .4em;border-radius:6px;font:85% ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code-bg);padding:16px;border-radius:6px;overflow:auto}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow:auto}
+th,td{border:1px solid var(--border);padding:6px 13px}
+hr{border:0;border-top:1px solid var(--border)}
+nav{font-size:14px;margin-bottom:16px}</style>
+</head>
+<body>
+<main>
+<nav><a href="./">← Docs</a></nav>
+<h1 id="api-spec-v1">API Spec V.1</h1>
+<ul>
+<li><a href="#api-product-list">Product List</a></li>
+<li><a href="#api-product-detail">Product Detail</a></li>
+<li><a href="#api--submit-order">Submit Order</a></li>
+<li><a href="#api--confirm-payment">Confirm Payment</a></li>
+</ul>
+<hr>
+<h2 id="api-product-list">API: Product List</h2>
+<h3 id="คำอธิบาย">คำอธิบาย</h3>
+<p>สำหรับไว้แสดงรายการสินค้า</p>
+<h3 id="url-apiv1product">URL: /api/v1/product</h3>
+<h3 id="method-get">METHOD: GET</h3>
+<h5 id="header">Header</h5>
+<ul>
+<li>Accept: text/xml</li>
+</ul>
+<h4 id="response">Response</h4>
+<h5 id="header-1">Header</h5>
+<ul>
+<li>Content-Type: text/xml</li>
+</ul>
+<h5 id="body">Body</h5>
+<pre><code class="language-xml">status code : 200
+&lt;root&gt;
+    &lt;total&gt;2&lt;/total&gt;
+    &lt;products&gt;
+        &lt;product&gt;
+            &lt;id&gt;1&lt;/id&gt;
+            &lt;product_name&gt;Balance Training Bicycle&lt;/product_name&gt;
+            &lt;product_price&gt;119.95&lt;/product_price&gt;
+            &lt;product_image&gt;/Balance_Training_Bicycle.png&lt;/product_image&gt;
+        &lt;/product&gt;
+        &lt;product&gt;
+            &lt;id&gt;2&lt;/id&gt;
+            &lt;product_name&gt;43 Piece dinner Set&lt;/product_name&gt;
+            &lt;product_price&gt;12.95&lt;/product_price&gt;
+            &lt;product_image&gt;/43_Piece_dinner_Set.png&lt;/product_image&gt;
+        &lt;/product&gt;
+    &lt;/products&gt;
+&lt;/root&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>total</td>
+<td>int</td>
+<td>จำนวนสินค้า</td>
+</tr>
+<tr>
+<td>id</td>
+<td>int</td>
+<td>รหัสสินค้า</td>
+</tr>
+<tr>
+<td>product_name</td>
+<td>string</td>
+<td>ชื่อสินค้า</td>
+</tr>
+<tr>
+<td>product_price</td>
+<td>decimal</td>
+<td>ราคาสินค้า</td>
+</tr>
+<tr>
+<td>product_image</td>
+<td>string</td>
+<td>รูปภาพสินค้า</td>
+</tr>
+</tbody></table>
+<h2 id="api-product-detail">API: Product Detail</h2>
+<h3 id="คำอธิบาย-1">คำอธิบาย</h3>
+<p>สำหรับแสดงข้อมูลของสินค้าชิ้นนั้น</p>
+<h3 id="url-apiv1productid">URL: /api/v1/product/:id</h3>
+<blockquote>
+<p>Example: /api/v1/product/1</p>
+</blockquote>
+<h3 id="method-get-1">METHOD: GET</h3>
+<h5 id="header-2">Header</h5>
+<ul>
+<li>Accept: text/xml</li>
+</ul>
+<h4 id="response-1">Response</h4>
+<h5 id="body-1">Body</h5>
+<pre><code class="language-xml">status code : 200
+&lt;product&gt;
+    &lt;id&gt;2&lt;/id&gt;
+    &lt;product_name&gt;43 Piece dinner Set&lt;/product_name&gt;
+    &lt;product_price&gt;12.95&lt;/product_price&gt;
+    &lt;product_image&gt;/43_Piece_dinner_Set.png&lt;/product_image&gt;
+    &lt;quantity&gt;10&lt;/quantity&gt;
+    &lt;product_brand&gt;CoolKidz&lt;/product_brand&gt;
+&lt;/product&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>product_name</td>
+<td>string</td>
+<td>ชื่อสินค้า</td>
+</tr>
+<tr>
+<td>product_price</td>
+<td>decimal</td>
+<td>ราคาสินค้า</td>
+</tr>
+<tr>
+<td>product_quantity</td>
+<td>int</td>
+<td>จำนวนสินค้า</td>
+</tr>
+<tr>
+<td>product_brand</td>
+<td>string</td>
+<td>ยี่ห้อสินค้า</td>
+</tr>
+<tr>
+<td>product_image</td>
+<td>string</td>
+<td>รูปภาพสินค้า</td>
+</tr>
+</tbody></table>
+<h2 id="api--submit-order">API : Submit Order</h2>
+<h3 id="คำอธิบาย-2">คำอธิบาย</h3>
+<p>ยืนยันการสั่งซื้อสินค้า โดยจะส่งข้อมูลสินค้าและที่อยู่ในการจัดส่ง</p>
+<h3 id="url--apiv1order">URL : /api/v1/order</h3>
+<h3 id="method-post">METHOD: POST</h3>
+<h5 id="header-3">Header</h5>
+<ul>
+<li>Accept: text/xml</li>
+<li>Content-Type: text/xml</li>
+</ul>
+<h5 id="body-2">Body</h5>
+<pre><code class="language-xml">&lt;orders&gt;
+	&lt;carts&gt;
+		&lt;cart&gt;
+			&lt;product_id&gt;2&lt;/product_id&gt;
+			&lt;quantity&gt;1&lt;/quantity&gt;
+		&lt;/cart&gt;
+	&lt;/carts&gt;
+	&lt;shipping_method&gt;Kerry&lt;/shipping_method&gt;
+	&lt;shipping_address&gt;405/37 ถ.มหิดล&lt;/shipping_address&gt;
+	&lt;shipping_sub_district&gt;ท่าศาลา&lt;/shipping_sub_district&gt;
+	&lt;shipping_district&gt;เมือง&lt;/shipping_district&gt;
+	&lt;shipping_province&gt;เชียงใหม่&lt;/shipping_province&gt;
+	&lt;shipping_zip_code&gt;50000&lt;/shipping_zip_code&gt;
+	&lt;recipient_name&gt;ณัฐญา ชุติบุตร&lt;/recipient_name&gt;
+	&lt;recipient_phone_number&gt;097080929&lt;/recipient_phone_number&gt;
+&lt;/orders&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>cart</td>
+<td>object</td>
+<td>ตะกร้าสินค้า</td>
+</tr>
+<tr>
+<td>product_id</td>
+<td>int</td>
+<td>หมายเลขคำสั่งซื้อ</td>
+</tr>
+<tr>
+<td>quantity</td>
+<td>int</td>
+<td>จำนวนสินค้า</td>
+</tr>
+<tr>
+<td>shipping_method</td>
+<td>string</td>
+<td>วิธีการจัดส่ง</td>
+</tr>
+<tr>
+<td>shipping_address</td>
+<td>string</td>
+<td>ที่อยู่</td>
+</tr>
+<tr>
+<td>shipping_sub_district</td>
+<td>string</td>
+<td>ตำบล</td>
+</tr>
+<tr>
+<td>shipping_district</td>
+<td>string</td>
+<td>อำเภอ</td>
+</tr>
+<tr>
+<td>shipping_province</td>
+<td>string</td>
+<td>จังหวัด</td>
+</tr>
+<tr>
+<td>shipping_zip_code</td>
+<td>string</td>
+<td>รหัสไปรษณีย์</td>
+</tr>
+<tr>
+<td>recipient_name</td>
+<td>string</td>
+<td>ชื่อผู้รับ</td>
+</tr>
+<tr>
+<td>recipient_phone_number</td>
+<td>string</td>
+<td>เบอร์โทรศัพท์</td>
+</tr>
+</tbody></table>
+<h4 id="response-2">Response</h4>
+<h5 id="header-4">Header</h5>
+<ul>
+<li>Content-Type: text/xml</li>
+</ul>
+<h5 id="body-3">Body</h5>
+<pre><code class="language-xml">status code : 200
+&lt;order&gt;
+    &lt;order_id&gt;881437525&lt;/order_id&gt;
+    &lt;total_price&gt;14.95&lt;/total_price&gt;
+&lt;/order&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>order_id</td>
+<td>int</td>
+<td>รหัสคำสั่งซื้อ</td>
+</tr>
+<tr>
+<td>total_price</td>
+<td>decimal</td>
+<td>ราคารวม</td>
+</tr>
+</tbody></table>
+<h2 id="api--confirm-payment">API : Confirm Payment</h2>
+<h3 id="คำอธิบาย-3">คำอธิบาย</h3>
+<p>ยืนยันการชำระเงิน โดยจะส่งข้อมูลการชำระเงินเพื่อนำไปตัดเงินที่ธนาคารและส่งข้อมูลที่อยู่ในการจัดส่งให้กับทางขนส่งสินค้า</p>
+<h3 id="url--apiv1confirmpayment">URL : /api/v1/confirmPayment</h3>
+<h3 id="method-post-1">METHOD: POST</h3>
+<h5 id="header-5">Header</h5>
+<ul>
+<li>Accept: text/xml</li>
+<li>Content-Type: text/xml</li>
+</ul>
+<h5 id="body-4">Body</h5>
+<pre><code class="language-xml">&lt;confirm_payment&gt;
+	&lt;order_id&gt;{{order_id}}&lt;/order_id&gt;
+	&lt;payment_type&gt;credit&lt;/payment_type&gt;
+	&lt;type&gt;visa&lt;/type&gt;
+	&lt;card_number&gt;4719700591590995&lt;/card_number&gt;
+	&lt;cvv&gt;752&lt;/cvv&gt;
+	&lt;expired_month&gt;7&lt;/expired_month&gt;
+	&lt;expired_year&gt;20&lt;/expired_year&gt;
+	&lt;card_name&gt;Karnwat Wongudom&lt;/card_name&gt;
+	&lt;total_price&gt;14.9&lt;/total_price&gt;
+&lt;/confirm_payment&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>order_id</td>
+<td>int</td>
+<td>เลขของออเดอร์</td>
+</tr>
+<tr>
+<td>payment_type</td>
+<td>string</td>
+<td>วิธีการชำระเงิน</td>
+</tr>
+<tr>
+<td>type</td>
+<td>string</td>
+<td>ประเภทบัตร</td>
+</tr>
+<tr>
+<td>card_number</td>
+<td>string</td>
+<td>หมายเลขบัตร</td>
+</tr>
+<tr>
+<td>cvv</td>
+<td>string</td>
+<td>ยี่ห้อสินค้า</td>
+</tr>
+<tr>
+<td>expired_month</td>
+<td>int</td>
+<td>เดือนที่หมดอายุของบัตร</td>
+</tr>
+<tr>
+<td>expired_year</td>
+<td>int</td>
+<td>ปีที่หมดอายุของบัตร</td>
+</tr>
+<tr>
+<td>card_name</td>
+<td>string</td>
+<td>ชื่อผู้ถือบัตร</td>
+</tr>
+<tr>
+<td>total_price</td>
+<td>decimal</td>
+<td>ราคารวม</td>
+</tr>
+</tbody></table>
+<h4 id="response-3">Response</h4>
+<h5 id="header-6">Header</h5>
+<ul>
+<li>Content-Type: text/xml</li>
+</ul>
+<h5 id="body-5">Body</h5>
+<pre><code class="language-xml">// Success (status code: 200)
+&lt;notify_message&gt;
+    &lt;payment_date&gt;9/3/2025 18:19:43&lt;/payment_date&gt;
+    &lt;order_id&gt;881437525&lt;/order_id&gt;
+    &lt;shipping&gt;Kerry&lt;/shipping&gt;
+    &lt;tracking_id&gt;1045252449&lt;/tracking_id&gt;
+&lt;/notify_message&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>payment_date</td>
+<td>date</td>
+<td>วันเวลาการชำระเงิน</td>
+</tr>
+<tr>
+<td>order_id</td>
+<td>string</td>
+<td>หมายเลขเลขของออเดอร์</td>
+</tr>
+<tr>
+<td>shipping</td>
+<td>string</td>
+<td>ผู้ขนส่ง</td>
+</tr>
+<tr>
+<td>tracking_id</td>
+<td>string</td>
+<td>หมายเลขการจัดส่ง</td>
+</tr>
+</tbody></table>
+
+</main>
+</body>
+</html>

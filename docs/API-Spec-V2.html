@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Spec V.2</title>
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--code-bg:#f6f8fa;--link:#0969da}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#3d444d;--code-bg:#151b23;--link:#4493f8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Noto Sans",Helvetica,Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 64px}
+a{color:var(--link)}
+h1,h2{border-bottom:1px solid var(--border);padding-bottom:.3em}
+code{background:var(--code-bg);padding:.2em .4em;border-radius:6px;font:85% ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code-bg);padding:16px;border-radius:6px;overflow:auto}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow:auto}
+th,td{border:1px solid var(--border);padding:6px 13px}
+hr{border:0;border-top:1px solid var(--border)}
+nav{font-size:14px;margin-bottom:16px}</style>
+</head>
+<body>
+<main>
+<nav><a href="./">← Docs</a></nav>
+<h1 id="api-spec-v2">API Spec V.2</h1>
+<ul>
+<li><a href="#api-login">Login</a></li>
+<li><a href="#api-product-list">Product List</a></li>
+<li><a href="#api-product-detail">Product Detail</a></li>
+<li><a href="#api--submit-order">Submit Order</a></li>
+<li><a href="#api--confirm-payment">Confirm Payment</a></li>
+</ul>
+<hr>
+<h2 id="api-login">API: Login</h2>
+<h3 id="url--apiauthlogin">URL : /api/auth/login</h3>
+<h3 id="method-post">METHOD: POST</h3>
+<h5 id="header">Header</h5>
+<ul>
+<li>Accept: application/json</li>
+<li>Content-Type: application/json</li>
+</ul>
+<h5 id="body">Body</h5>
+<pre><code class="language-json">{
+  &quot;user&quot;: &quot;john&quot;,
+  &quot;password&quot;: &quot;password&quot;
+}
+</code></pre>
+<h4 id="response">Response</h4>
+<h5 id="header-1">Header</h5>
+<ul>
+<li>Content-Type: application/json</li>
+</ul>
+<h5 id="body-1">Body</h5>
+<pre><code class="language-json">status code : 200
+{
+    &quot;token&quot;: &quot;&lt;token&gt;&quot;
+}
+</code></pre>
+<h2 id="api-product-list">API: Product List</h2>
+<h3 id="คำอธิบาย">คำอธิบาย</h3>
+<p>สำหรับไว้แสดงรายการสินค้า</p>
+<h3 id="url-apiv2product">URL: /api/v2/product</h3>
+<h3 id="method-get">METHOD: GET</h3>
+<h5 id="header-2">Header</h5>
+<ul>
+<li>Accept: application/json</li>
+<li>Authorization: Bearer &lt;token&gt;</li>
+</ul>
+<h4 id="response-1">Response</h4>
+<h5 id="header-3">Header</h5>
+<ul>
+<li>Content-Type: application/json</li>
+</ul>
+<h5 id="body-2">Body</h5>
+<pre><code class="language-json">status code : 200
+{
+    &quot;total&quot;: 2,
+    &quot;products&quot;: [
+        {
+            &quot;id&quot;: 1,
+            &quot;product_name&quot;: &quot;Balance Training Bicycle&quot;,
+            &quot;product_price&quot;: 119.95,
+            &quot;product_image&quot;: &quot;/Balance_Training_Bicycle.png&quot;
+        },
+        {
+            &quot;id&quot;: 2,
+            &quot;product_name&quot;: &quot;43 Piece dinner Set&quot;,
+            &quot;product_price&quot;: 12.95,
+            &quot;product_image&quot;: &quot;/43_Piece_dinner_Set.png&quot;
+        }
+    ]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>total</td>
+<td>int</td>
+<td>จำนวนสินค้า</td>
+</tr>
+<tr>
+<td>id</td>
+<td>int</td>
+<td>รหัสสินค้า</td>
+</tr>
+<tr>
+<td>product_name</td>
+<td>string</td>
+<td>ชื่อสินค้า</td>
+</tr>
+<tr>
+<td>product_price</td>
+<td>decimal</td>
+<td>ราคาสินค้า</td>
+</tr>
+<tr>
+<td>product_image</td>
+<td>string</td>
+<td>รูปภาพสินค้า</td>
+</tr>
+</tbody></table>
+<h2 id="api-product-detail">API: Product Detail</h2>
+<h3 id="คำอธิบาย-1">คำอธิบาย</h3>
+<p>สำหรับแสดงข้อมูลของสินค้าชิ้นนั้น</p>
+<h3 id="url-apiv2productid">URL: /api/v2/product/:id</h3>
+<blockquote>
+<p>Example: /api/v2/product/2</p>
+</blockquote>
+<h3 id="method-get-1">METHOD: GET</h3>
+<h5 id="header-4">Header</h5>
+<ul>
+<li>Accept: application/json</li>
+<li>Authorization: Bearer &lt;token&gt;</li>
+</ul>
+<h4 id="response-2">Response</h4>
+<h5 id="body-3">Body</h5>
+<pre><code class="language-json">status code : 200
+{
+    &quot;id&quot;: &quot;2&quot;,
+    &quot;product_name&quot;: &quot;43 Piece dinner Set&quot;,
+    &quot;product_price&quot;: 12.95,
+    &quot;product_image&quot;: &quot;/43_Piece_dinner_Set.png&quot;,
+    &quot;quantity&quot;: &quot;10&quot;,
+    &quot;product_brand&quot;: &quot;CoolKidz&quot;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>product_name</td>
+<td>string</td>
+<td>ชื่อสินค้า</td>
+</tr>
+<tr>
+<td>product_price</td>
+<td>decimal</td>
+<td>ราคาสินค้า</td>
+</tr>
+<tr>
+<td>product_quantity</td>
+<td>int</td>
+<td>จำนวนสินค้า</td>
+</tr>
+<tr>
+<td>product_brand</td>
+<td>string</td>
+<td>ยี่ห้อสินค้า</td>
+</tr>
+<tr>
+<td>product_image</td>
+<td>string</td>
+<td>รูปภาพสินค้า</td>
+</tr>
+</tbody></table>
+<h2 id="api--submit-order">API : Submit Order</h2>
+<h3 id="คำอธิบาย-2">คำอธิบาย</h3>
+<p>ยืนยันการสั่งซื้อสินค้า โดยจะส่งข้อมูลสินค้าและที่อยู่ในการจัดส่ง</p>
+<h3 id="url--apiv2order">URL : /api/v2/order</h3>
+<h3 id="method-post-1">METHOD: POST</h3>
+<h5 id="header-5">Header</h5>
+<ul>
+<li>Accept: application/json</li>
+<li>Content-Type: application/json</li>
+<li>Authorization: Bearer &lt;token&gt;</li>
+</ul>
+<h5 id="body-4">Body</h5>
+<pre><code class="language-json">{
+  &quot;cart&quot;: [
+    {
+      &quot;product_id&quot;: 2,
+      &quot;quantity&quot;: 1
+    }
+  ],
+  &quot;shipping_method&quot;: &quot;Kerry&quot;,
+  &quot;shipping_address&quot;: &quot;405/37 ถ.มหิดล&quot;,
+  &quot;shipping_sub_district&quot;: &quot;ท่าศาลา&quot;,
+  &quot;shipping_district&quot;: &quot;เมือง&quot;,
+  &quot;shipping_province&quot;: &quot;เชียงใหม่&quot;,
+  &quot;shipping_zip_code&quot;: &quot;50000&quot;,
+  &quot;recipient_name&quot;: &quot;ณัฐญา ชุติบุตร&quot;,
+  &quot;recipient_phone_number&quot;: &quot;0970809292&quot;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>cart</td>
+<td>object</td>
+<td>ตะกร้าสินค้า</td>
+</tr>
+<tr>
+<td>product_id</td>
+<td>int</td>
+<td>หมายเลขคำสั่งซื้อ</td>
+</tr>
+<tr>
+<td>quantity</td>
+<td>int</td>
+<td>จำนวนสินค้า</td>
+</tr>
+<tr>
+<td>shipping_method</td>
+<td>string</td>
+<td>วิธีการจัดส่ง</td>
+</tr>
+<tr>
+<td>shipping_address</td>
+<td>string</td>
+<td>ที่อยู่</td>
+</tr>
+<tr>
+<td>shipping_sub_district</td>
+<td>string</td>
+<td>ตำบล</td>
+</tr>
+<tr>
+<td>shipping_district</td>
+<td>string</td>
+<td>อำเภอ</td>
+</tr>
+<tr>
+<td>shipping_province</td>
+<td>string</td>
+<td>จังหวัด</td>
+</tr>
+<tr>
+<td>shipping_zip_code</td>
+<td>string</td>
+<td>รหัสไปรษณีย์</td>
+</tr>
+<tr>
+<td>recipient_name</td>
+<td>string</td>
+<td>ชื่อผู้รับ</td>
+</tr>
+<tr>
+<td>recipient_phone_number</td>
+<td>string</td>
+<td>เบอร์โทรศัพท์</td>
+</tr>
+</tbody></table>
+<h4 id="response-3">Response</h4>
+<h5 id="header-6">Header</h5>
+<pre><code class="language-json">{
+  &quot;Content-Type&quot;: &quot;application/json&quot;
+}
+</code></pre>
+<h5 id="body-5">Body</h5>
+<pre><code class="language-json">status code : 200
+{
+    &quot;order_id&quot;: 8004359122,
+    &quot;total_price&quot;: 14.95
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>order_id</td>
+<td>int</td>
+<td>รหัสคำสั่งซื้อ</td>
+</tr>
+<tr>
+<td>total_price</td>
+<td>decimal</td>
+<td>ราคารวม</td>
+</tr>
+</tbody></table>
+<h2 id="api--confirm-payment">API : Confirm Payment</h2>
+<h3 id="คำอธิบาย-3">คำอธิบาย</h3>
+<p>ยืนยันการชำระเงิน โดยจะส่งข้อมูลการชำระเงินเพื่อนำไปตัดเงินที่ธนาคารและส่งข้อมูลที่อยู่ในการจัดส่งให้กับทางขนส่งสินค้า</p>
+<h3 id="url--apiv2confirmpayment">URL : /api/v2/confirmPayment</h3>
+<h3 id="method-post-2">METHOD: POST</h3>
+<h5 id="header-7">Header</h5>
+<ul>
+<li>Accept: application/json</li>
+<li>Content-Type: application/json</li>
+<li>Authorization: Bearer &lt;token&gt;</li>
+</ul>
+<h5 id="body-6">Body</h5>
+<pre><code class="language-json">{
+  &quot;order_id&quot;: 8004359122,
+  &quot;payment_type&quot;: &quot;credit&quot;,
+  &quot;type&quot;: &quot;visa&quot;,
+  &quot;card_number&quot;: &quot;4719700591590995&quot;,
+  &quot;cvv&quot;: &quot;752&quot;,
+  &quot;expired_month&quot;: 7,
+  &quot;expired_year&quot;: 20,
+  &quot;card_name&quot;: &quot;Karnwat Wongudom&quot;,
+  &quot;total_price&quot;: 14.95
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>order_id</td>
+<td>int</td>
+<td>เลขของออเดอร์</td>
+</tr>
+<tr>
+<td>payment_type</td>
+<td>string</td>
+<td>วิธีการชำระเงิน</td>
+</tr>
+<tr>
+<td>type</td>
+<td>string</td>
+<td>ประเภทบัตร</td>
+</tr>
+<tr>
+<td>card_number</td>
+<td>string</td>
+<td>หมายเลขบัตร</td>
+</tr>
+<tr>
+<td>cvv</td>
+<td>string</td>
+<td>ยี่ห้อสินค้า</td>
+</tr>
+<tr>
+<td>expired_month</td>
+<td>int</td>
+<td>เดือนที่หมดอายุของบัตร</td>
+</tr>
+<tr>
+<td>expired_year</td>
+<td>int</td>
+<td>ปีที่หมดอายุของบัตร</td>
+</tr>
+<tr>
+<td>card_name</td>
+<td>string</td>
+<td>ชื่อผู้ถือบัตร</td>
+</tr>
+<tr>
+<td>total_price</td>
+<td>decimal</td>
+<td>ราคารวม</td>
+</tr>
+</tbody></table>
+<h4 id="response-4">Response</h4>
+<h5 id="header-8">Header</h5>
+<pre><code class="language-json">{
+  &quot;Content-Type&quot;: &quot;application/json&quot;
+}
+</code></pre>
+<h5 id="body-7">Body</h5>
+<pre><code class="language-json">{
+  &quot;payment_date&quot;: &quot;1/3/2020 13:30:00&quot;,
+  &quot;shipping&quot;: &quot;Kerry&quot;,
+  &quot;tracking_id&quot;: &quot;1967070808&quot;,
+  &quot;order_id&quot;: 834531601
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>payment_date</td>
+<td>date</td>
+<td>วันเวลาการชำระเงิน</td>
+</tr>
+<tr>
+<td>order_id</td>
+<td>string</td>
+<td>หมายเลขเลขของออเดอร์</td>
+</tr>
+<tr>
+<td>shipping</td>
+<td>string</td>
+<td>ผู้ขนส่ง</td>
+</tr>
+<tr>
+<td>tracking_id</td>
+<td>string</td>
+<td>หมายเลขการจัดส่ง</td>
+</tr>
+</tbody></table>
+
+</main>
+</body>
+</html>

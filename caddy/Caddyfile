@@ -1,5 +1,15 @@
 {$DOMAIN:localhost}
 
-file_server
+redir /docs /docs/
 
-reverse_proxy /api/* store-service-stub:8000
+handle_path /docs/* {
+	root * /docs
+	file_server {
+		index index.html
+	}
+}
+
+handle {
+	reverse_proxy /api/* store-service-stub:8000
+	file_server
+}

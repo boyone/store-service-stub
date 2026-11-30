@@ -1,0 +1,12 @@
+{
+  "name": "store-service-stub-scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docs": "node md2html.mjs .. ../docs"
+  },
+  "dependencies": {
+    "github-slugger": "2.0.0",
+    "marked": "15.0.12"
+  }
+}
