@@ -22,7 +22,9 @@ services:
     image: bbyars/mountebank:2.10.0
     restart: unless-stopped
     volumes:
-      - ./mountebank/:/imposters/
+      # Read-only: the image runs as uid 1001, which can't write to a
+      # host-owned bind mount on Linux. pid goes to /tmp, logs to stdout.
+      - ./mountebank/:/imposters/:ro
     ports:
       # Loopback only: reachable from the host for local testing,
       # never from the internet. Public traffic goes through Caddy.
@@ -33,7 +35,10 @@ services:
         'start',
         '--configfile',
         'store-service.json',
-        '--allowInjection'
+        '--allowInjection',
+        '--pidfile',
+        '/tmp/mb.pid',
+        '--nologfile'
       ]
 
 volumes:
