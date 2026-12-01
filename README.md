@@ -5,6 +5,7 @@
 - [API Spec V1](API-Spec-V1.md)
 - [API Spec V1 (XML)](API-Spec-V1-XML.md)
 - [API Spec V2](API-Spec-V2.md)
+- [Newman](Newman.md)
 
 ## Prerequisite
 

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Newman](https://learning.postman.com/docs/collections/using-newman-cli/command-line-integration-with-newman/) &amp; CLI Options</title>
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--code-bg:#f6f8fa;--link:#0969da}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#3d444d;--code-bg:#151b23;--link:#4493f8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Noto Sans",Helvetica,Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 64px}
+a{color:var(--link)}
+h1,h2{border-bottom:1px solid var(--border);padding-bottom:.3em}
+code{background:var(--code-bg);padding:.2em .4em;border-radius:6px;font:85% ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code-bg);padding:16px;border-radius:6px;overflow:auto}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow:auto}
+th,td{border:1px solid var(--border);padding:6px 13px}
+hr{border:0;border-top:1px solid var(--border)}
+nav{font-size:14px;margin-bottom:16px}</style>
+</head>
+<body>
+<main>
+<nav><a href="./">← Docs</a></nav>
+<h1 id="newmanhttpslearningpostmancomdocscollectionsusing-newman-clicommand-line-integration-with-newman--cli-options"><a href="https://learning.postman.com/docs/collections/using-newman-cli/command-line-integration-with-newman/">Newman</a> &amp; CLI Options</h1>
+<h2 id="1-install">1. Install</h2>
+<pre><code class="language-sh">npm install --save-dev newman
+</code></pre>
+<pre><code class="language-json">{
+  &quot;scripts&quot;: {
+    &quot;newman&quot;: &quot;newman&quot;
+  }
+}
+</code></pre>
+<h2 id="2-run-newman">2. Run Newman</h2>
+<pre><code class="language-sh">newman run &lt;collection.json&gt; [options]
+</code></pre>
+<pre><code class="language-sh">newman run -h
+</code></pre>
+<h2 id="3-newman-command-optionshttpslearningpostmancomdocscollectionsusing-newman-clinewman-options">3. <a href="https://learning.postman.com/docs/collections/using-newman-cli/newman-options/">Newman Command Options</a></h2>
+<ul>
+<li>-d --data</li>
+<li>-e --environment</li>
+<li>-k --insecure</li>
+<li>--folder</li>
+<li>--bail</li>
+</ul>
+<h2 id="4-reportershttpslearningpostmancomdocscollectionsusing-newman-clinewman-built-in-reporters">4. <a href="https://learning.postman.com/docs/collections/using-newman-cli/newman-built-in-reporters/">Reporters</a></h2>
+<h3 id="built-in-reporters">Built-in Reporters</h3>
+<ul>
+<li><p>cli</p>
+</li>
+<li><p>json</p>
+</li>
+<li><p>junit</p>
+</li>
+<li><p>progress</p>
+</li>
+<li><p>emojitrain</p>
+<pre><code class="language-sh">newman run &lt;collection.json&gt; -r cli,json -e &lt;environment.json&gt; -d &lt;test-data.json&gt;
+</code></pre>
+<pre><code class="language-sh">npm run newman -- run &lt;collection.json&gt; -r html
+</code></pre>
+</li>
+</ul>
+<h3 id="external-reporters">External Reporters</h3>
+<ul>
+<li><p>html</p>
+<pre><code class="language-sh">npm install --save-dev --legacy-peer-deps newman-reporter-html
+</code></pre>
+<pre><code class="language-sh">npm run newman -- run &lt;collection.json&gt; -r html
+</code></pre>
+</li>
+<li><p>htmlextra</p>
+<pre><code class="language-sh">npm install --save-dev --legacy-peer-deps newman-reporter-htmlextra
+</code></pre>
+<pre><code class="language-sh">npm run newman -- run &lt;collection.json&gt; -r htmlextra
+</code></pre>
+</li>
+</ul>
+
+</main>
+</body>
+</html>
